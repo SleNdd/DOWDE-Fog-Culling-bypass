@@ -1,0 +1,152 @@
+<Window
+    x:Class="DOWDEMaphack.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="DOW Definitive Edition Patcher">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border
+            Grid.Row="0"
+            Padding="24,22,24,14"
+            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+            BorderThickness="0,0,0,1">
+            <StackPanel Spacing="4">
+                <TextBlock
+                    Text="Dawn of War Definitive Edition"
+                    Style="{ThemeResource TitleTextBlockStyle}" />
+                <TextBlock
+                    Text="Fog Culling memory patcher"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{ThemeResource BodyTextBlockStyle}" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel
+                MaxWidth="760"
+                Padding="24"
+                Spacing="18"
+                HorizontalAlignment="Stretch">
+
+                <Border
+                    Padding="18"
+                    CornerRadius="8"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <Grid ColumnSpacing="18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6">
+                            <TextBlock
+                                Text="Fog Culling Bypass"
+                                Style="{ThemeResource SubtitleTextBlockStyle}" />
+                            <TextBlock
+                                x:Name="PatchStateText"
+                                Text="OFF"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="BypassToggle"
+                            Grid.Column="1"
+                            MinWidth="150"
+                            OffContent="OFF"
+                            OnContent="ON"
+                            Toggled="BypassToggle_Toggled" />
+                    </Grid>
+                </Border>
+
+                <Border
+                    Padding="18"
+                    CornerRadius="8"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <Grid RowSpacing="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock
+                            Text="Cached address"
+                            Style="{ThemeResource SubtitleTextBlockStyle}" />
+                        <Grid
+                            Grid.Row="1"
+                            ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox
+                                x:Name="AddressBox"
+                                Header="Absolute address"
+                                PlaceholderText="0x0000000000000000" />
+                            <Button
+                                x:Name="RescanButton"
+                                Grid.Column="1"
+                                MinWidth="104"
+                                VerticalAlignment="Bottom"
+                                Content="Rescan"
+                                Click="Rescan_Click" />
+                            <Button
+                                x:Name="SaveAddressButton"
+                                Grid.Column="2"
+                                MinWidth="124"
+                                VerticalAlignment="Bottom"
+                                Content="Зафиксировать"
+                                Click="SaveAddress_Click" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border
+                    Padding="18"
+                    CornerRadius="8"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6">
+                            <TextBlock
+                                Text="Global hotkey"
+                                Style="{ThemeResource SubtitleTextBlockStyle}" />
+                            <TextBlock
+                                Text="Default: F9"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <Button
+                            x:Name="HotkeyButton"
+                            Grid.Column="1"
+                            MinWidth="180"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            KeyDown="HotkeyButton_KeyDown"
+                            Click="HotkeyButton_Click" />
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <InfoBar
+            x:Name="StatusBar"
+            Grid.Row="2"
+            Margin="24,0,24,24"
+            IsOpen="True"
+            Severity="Informational"
+            Title="Ready"
+            Message="Target module: W40k.exe" />
+    </Grid>
+</Window>
